@@ -1,0 +1,11 @@
+services:
+  remapper:
+    build: ./app
+    image: rootless-tar-remapper:latest
+    container_name: rootless-tar-remapper
+    ports:
+      - "8080:8000"
+    # 限制容器内存：换算 1 GiB 级别的 tar 也远用不到这么多，
+    # 可借此直观验证“正文内存占用不随文件大小增长”。
+    mem_limit: 512m
+    restart: unless-stopped
